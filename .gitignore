@@ -1,0 +1,5 @@
+bin/
+/dist/
+/proxy
+*.exe
+.DS_Store

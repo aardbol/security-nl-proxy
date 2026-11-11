@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{.Title}}</title>
+<style>
+:root{--fg:#1a1a1a;--bg:#fff;--muted:#666;--line:#e0e0e0;--note:#8a6d00;--notebg:#fff8dd;}
+@media (prefers-color-scheme: dark){
+:root{--fg:#ddd;--bg:#111;--muted:#999;--line:#333;--note:#e8c76a;--notebg:#2a2410;}
+a{color:#7ab5ff;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;}
+main{max-width:42rem;margin:0 auto;padding:1rem 1rem 3rem;}
+.notice{background:var(--notebg);color:var(--note);border-radius:.5rem;
+padding:.6rem .8rem;margin:0 0 1rem;font-size:.9rem;}
+.notice a{color:inherit}
+h1{font-size:1.45rem;line-height:1.25;margin:.2rem 0 .3rem;}
+p.meta{color:var(--muted);font-size:.85rem;margin:.2rem 0 1rem;}
+p.meta a{color:var(--muted)}
+.category{display:inline-block;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;
+color:var(--muted);border:1px solid var(--line);border-radius:1rem;padding:.05rem .55rem;}
+article img,li img{max-width:100%;height:auto;border-radius:.4rem;}
+article p{margin:.85rem 0;}
+blockquote{margin:.85rem 0;padding:.1rem .9rem;border-left:3px solid var(--line);color:var(--muted);}
+.comments{margin-top:2.2rem;border-top:2px solid var(--line);}
+h2{font-size:1.05rem;margin:1.2rem 0 .4rem;}
+.comment{border-bottom:1px solid var(--line);padding:.85rem 0;}
+.comment p.meta{margin:.1rem 0 .5rem;}
+.comment ol,.comment ul{padding-left:1.4rem;}
+footer{margin-top:2rem;color:var(--muted);font-size:.8rem;}
+a{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+{{if .Notice}}<p class="notice">{{.Notice}} <a href="{{.SourceURL}}">Lees het origineel op security.nl</a></p>{{end}}
+<span class="category">{{if .Category}}{{.Category}}{{else}}Posting{{end}}</span>
+<h1>{{.Title}}</h1>
+{{if .DateAuthor}}<p class="meta">{{.DateAuthor}} · <a href="{{.SourceURL}}">bron</a></p>{{end}}
+<article>
+{{if .LeadImage}}<img src="{{.LeadImage}}" alt="">{{end}}
+{{.Body}}
+</article>
+{{if .Comments}}
+<section class="comments">
+<h2>Reacties ({{.CommentCount}})</h2>
+{{range .Comments}}
+<div class="comment">
+{{if .Meta}}<p class="meta">{{.Meta}}</p>{{end}}
+{{.Body}}
+</div>
+{{end}}
+</section>
+{{end}}
+<footer>Security.NL-lezer · persoonlijke leesversie, geen official site. Inhoud: © Security.NL.</footer>
+</main>
+</body>
+</html>
