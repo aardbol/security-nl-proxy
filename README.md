@@ -38,14 +38,13 @@ Environment: `ADDR`, `UPSTREAM_BASE_URL` (default `https://www.security.nl`),
 
 ## Deploy
 
-`deploy/manifests.yaml` is a single-file Deployment + Service + Traefik Ingress
-with cert-manager for `s.aardbol.dev`. The image publishes to GHCR via the
-`image` workflow (`sha-*` on main, `vX.Y.Z` on tags). Apply by hand:
-
-```
-TAG=sha-<12hex> sed -i "s/sha-REPLACE/${TAG}/" deploy/manifests.yaml
-kubectl apply -f deploy/manifests.yaml
-```
+Deployment is GitOps: the cluster manifests live in
+[`aardbol/k8s-tools`](https://github.com/aardbol/k8s-tools) under
+`security-nl-proxy/`, managed by an Argo CD Application (`apps/security-nl-proxy.yaml`).
+This repo only builds and publishes the image to GHCR via the `image` workflow
+(`sha-*` on main, `vX.Y.Z` on tags); Dependabot in k8s-tools opens bump PRs for
+new tags, and merging one lets Argo roll the Deployment. Nothing here is applied
+with `kubectl` by hand.
 
 ## Design notes
 

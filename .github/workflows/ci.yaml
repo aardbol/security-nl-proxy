@@ -35,20 +35,3 @@ jobs:
           severity: HIGH,CRITICAL
           exit-code: "1"
           ignore-unfixed: true
-
-  manifests:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-      - name: Install kubeconform (pinned)
-        run: |
-          curl -sL --fail -o kc.tar.gz \
-            https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz
-          echo "9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883  kc.tar.gz" | sha256sum -c -
-          tar xzf kc.tar.gz kubeconform
-          sudo install kubeconform /usr/local/bin/
-      - run: kubeconform -strict -summary -kubernetes-version 1.33.0 deploy/
-      - name: kube-linter (pinned image)
-        uses: docker://ghcr.io/stackrox/kube-linter@sha256:8a0ab3fa385d091404a9276bd4236b2c4080ff89920782b9e498246695fffec8
-        with:
-          args: lint --config /github/workspace/.kube-linter.yaml /github/workspace/deploy

@@ -2,7 +2,6 @@
 .github
 bin/
 dist/
-deploy/
 docs/
 *.md
 Makefile

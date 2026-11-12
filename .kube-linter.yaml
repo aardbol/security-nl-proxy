@@ -1,9 +1,0 @@
-checks:
-  add:
-    - all
-  exclude:
-    # Personal single-replica reader service: horizontal scaling and PDBs
-    # are out of scope by design.
-    - no-duplicate-env-var
-    - startup-delay-not-set
-    - unrestricted-roles
