@@ -8,7 +8,9 @@
   (host-only URLCheck rewrite), fetch + scrape + sanitize + render per open
   with a 60 s TTL cache and single-flight.
 - CI (vet, race tests, golangci-lint, govulncheck, Trivy fs) and image
-  publishing to GHCR (`sha-*` on main, `vX.Y.Z` on tags) with build provenance.
+  publishing to GHCR (`sha-*` on main, `vX.Y.Z` on tags), Trivy-scanned.
+  Build attestation is omitted: GitHub attestations require a public
+  user-owned repo and this one is private.
 
 ### Changed
 
