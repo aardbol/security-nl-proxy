@@ -47,6 +47,11 @@ jobs:
           subject-name: ghcr.io/${{ github.repository }}
           subject-digest: ${{ steps.build.outputs.digest }}
           push-to-registry: true
+          # This repo is private; GitHub's attestation storage record is only
+          # available for public user-owned repos. Skip the store record but
+          # still push the attestation to GHCR (verify with
+          # `gh attestation verify oci://... --registry ghcr.io`).
+          create-storage-record: false
       - name: Trivy image scan
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
